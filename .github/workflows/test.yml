@@ -7,11 +7,5 @@ jobs:
       - name: Test API
         run: |
           BASE="https://spamscorechecker.org/cricapi12"
-          echo "Bina key:"
-          curl -s -o /dev/null -w "%{http_code}\n" $BASE/live
-          echo "Galat key:"
-          curl -s -o /dev/null -w "%{http_code}\n" -H "x-api-key: galat" $BASE/live
-          echo "Sahi key, 7 baar:"
-          for i in 1 2 3 4 5 6 7; do
-            curl -s -o /dev/null -w "$i -> %{http_code}\n" -H "x-api-key: abc123" $BASE/live
-          done
+          echo "=== Bina key, poora jawab ==="
+          curl -s -i $BASE/live | head -n 25
